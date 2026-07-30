@@ -3,3 +3,6 @@ target/
 test_snapshots
 data/ark_mimc/artifacts/**/*.bin
 data/ark_mimc/artifacts/**/*.hex
+multiplier2_js
+*.ptau
+Multiplier2_0000.zkey

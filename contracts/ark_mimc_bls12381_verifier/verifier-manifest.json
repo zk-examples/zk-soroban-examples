@@ -1,0 +1,18 @@
+{
+  "circuit_sha256": null,
+  "curve": "bls12381",
+  "dependencies": {
+    "arkworks": "0.6",
+    "soroban-sdk": "26"
+  },
+  "generator": {
+    "name": "soroban-verifier-gen-core",
+    "version": "0.4.1"
+  },
+  "protocol": "groth16",
+  "public_inputs": 1,
+  "schema": "groth16-verifier-manifest-v1",
+  "serialization": "soroban-bls12-381-uncompressed-big-endian-v1",
+  "source_format": "arkworks-compact",
+  "vk_sha256": "df8bc93253ced9aed67e016972a934fa2ef53405d1e4eb17a0797d8f570a148b"
+}
