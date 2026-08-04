@@ -85,9 +85,9 @@ fn test() {
         output.push_back(Bn254Fr::from_u256(U256::from_u32(&env, val)));
     }
     let res = client.verify_proof(&proof, &output);
-    assert_eq!(res, true);
+    assert!(res);
 
     let output = Vec::from_array(&env, [Bn254Fr::from_u256(U256::from_u32(&env, 22))]);
     let res = client.verify_proof(&proof, &output);
-    assert_eq!(res, false);
+    assert!(!res);
 }

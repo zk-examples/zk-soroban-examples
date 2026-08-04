@@ -7,7 +7,7 @@
   },
   "generator": {
     "name": "soroban-verifier-gen-core",
-    "version": "0.4.1"
+    "version": "0.4.2"
   },
   "protocol": "groth16",
   "public_inputs": 1,

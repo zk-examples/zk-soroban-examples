@@ -7,12 +7,12 @@
   },
   "generator": {
     "name": "soroban-verifier-gen-core",
-    "version": "0.4.1"
+    "version": "0.4.2"
   },
   "protocol": "groth16",
   "public_inputs": 1,
   "schema": "groth16-verifier-manifest-v1",
   "serialization": "soroban-bls12-381-uncompressed-big-endian-v1",
   "source_format": "gnark-binary",
-  "vk_sha256": "39912bc6d275cad3ef23d43162a828e8368a4646815baec2526529e067e09165"
+  "vk_sha256": "54bd0313135606649f59f9b2f6afe66453a79e3c6de7adb34bc012ed5327e7eb"
 }

@@ -73,9 +73,9 @@ fn test() {
         [Bls12381Fr::from_u256(U256::from_u32(&env, public_signal))],
     );
     let res = client.verify_proof(&proof, &output);
-    assert_eq!(res, true);
+    assert!(res);
 
     let output = Vec::from_array(&env, [Bls12381Fr::from_u256(U256::from_u32(&env, 23))]);
     let res = client.verify_proof(&proof, &output);
-    assert_eq!(res, false);
+    assert!(!res);
 }

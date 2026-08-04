@@ -84,7 +84,7 @@ fn test() {
         public_signals.push_back(fr_from_str(&env, signal_str));
     }
     let res = client.verify_proof(&proof, &public_signals);
-    assert_eq!(res, true);
+    assert!(res);
 
     let mut incorrect_signals = Vec::new(&env);
     incorrect_signals.push_back(fr_from_str(
@@ -95,5 +95,5 @@ fn test() {
         incorrect_signals.push_back(fr_from_str(&env, signal_str));
     }
     let res = client.verify_proof(&proof, &incorrect_signals);
-    assert_eq!(res, false);
+    assert!(!res);
 }
