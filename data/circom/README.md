@@ -17,7 +17,7 @@ Step-by-step Circom circuit setup and generation of keys/proof for the `circom_v
 cd ./data/circom/auxiliary/
 
 # Compile the circuit: R1CS, WASM build, and debug symbols; BLS12-381 curve (same as Soroban)
-circom multiplier2.circom --r1cs --wasm --prime bls12381
+circom multiplier2.circom --r1cs --wasm --sym --prime bls12381
 
 # --- Trusted setup (Phase 1: Powers of Tau) ---
 snarkjs powersoftau new bls12-381 5 pot5_0000.ptau -v
@@ -25,14 +25,14 @@ snarkjs powersoftau contribute pot5_0000.ptau pot5_0001.ptau --name="First contr
 snarkjs powersoftau prepare phase2 pot5_0001.ptau pot5_final.ptau -v
 
 # Phase 2: circuit + ptau → initial zkey, then contribution
-snarkjs groth16 setup Multiplier2.r1cs pot5_final.ptau Multiplier2_0000.zkey
-snarkjs zkey contribute Multiplier2_0000.zkey Multiplier2_final.zkey --name="1st Contributor Name" -v -e="some random text"
+snarkjs groth16 setup multiplier2.r1cs pot5_final.ptau multiplier2_0000.zkey
+snarkjs zkey contribute multiplier2_0000.zkey multiplier2_final.zkey --name="1st Contributor Name" -v -e="some random text"
 
 # Export verification key (used by the contract)
-snarkjs zkey export verificationkey Multiplier2_final.zkey ../verification_key.json
+snarkjs zkey export verificationkey multiplier2_final.zkey ../verification_key.json
 
 # Generate proof: inputs → proof + public signals (output in ../proof.json and ../public.json)
-snarkjs groth16 fullprove input.json Multiplier2_js/Multiplier2.wasm Multiplier2_final.zkey ../proof.json ../public.json
+snarkjs groth16 fullprove input.json multiplier2_js/multiplier2.wasm multiplier2_final.zkey ../proof.json ../public.json
 
 cd ../../..
 ```

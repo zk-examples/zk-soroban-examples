@@ -34,22 +34,28 @@ Additional examples:
 
 ## Usage
 
+Run from the repository root. Generation writes standalone verifier crates to `.tmp/generated`. The workspace tests use the checked-in contracts.
+
 ```sh
 cargo install soroban-verifier-gen --locked
 
 # bls12-381
-soroban-verifier-gen --vk data/circom/verification_key.json --out contracts/circom_verifier --crate-name circom_verifier --soroban-sdk-version v26
-soroban-verifier-gen --vk data/gnark/verification_key.json --out contracts/gnark_verifier --crate-name gnark_verifier --soroban-sdk-version v26
-soroban-verifier-gen --vk data/arkworks/verification_key.json --out contracts/ark_verifier --crate-name ark_verifier --soroban-sdk-version v26
-soroban-verifier-gen --vk data/gnark_cubic/verification_key_gnark.json --proof data/gnark_cubic/proof_gnark.json --public data/gnark_cubic/public.json --out contracts/cubic_gnark_json_verifier --crate-name cubic_gnark_json_verifier --soroban-sdk-version v26
-soroban-verifier-gen --vk data/gnark_cubic/verification_key.bin --proof data/gnark_cubic/proof.bin --public data/gnark_cubic/public.json --out contracts/cubic_gnark_bin_verifier --crate-name cubic_gnark_bin_verifier --soroban-sdk-version v26
-soroban-verifier-gen --bundle data/ark_mimc/artifacts/bls12_381/groth16_artifacts.json --out contracts/ark_mimc_bls12381_verifier --crate-name ark_mimc_bls12381_verifier --soroban-sdk-version v26
+soroban-verifier-gen --vk data/circom/verification_key.json --out .tmp/generated/circom_verifier --crate-name circom_verifier --soroban-sdk-version v26 --force
+soroban-verifier-gen --vk data/gnark/verification_key.json --out .tmp/generated/gnark_verifier --crate-name gnark_verifier --soroban-sdk-version v26 --force
+soroban-verifier-gen --vk data/arkworks/verification_key.json --out .tmp/generated/ark_verifier --crate-name ark_verifier --soroban-sdk-version v26 --force
+soroban-verifier-gen --vk data/gnark_cubic/verification_key_gnark.json --proof data/gnark_cubic/proof_gnark.json --public data/gnark_cubic/public.json --out .tmp/generated/cubic_gnark_json_verifier --crate-name cubic_gnark_json_verifier --soroban-sdk-version v26 --force
+soroban-verifier-gen --vk data/gnark_cubic/verification_key.bin --proof data/gnark_cubic/proof.bin --public data/gnark_cubic/public.json --out .tmp/generated/cubic_gnark_bin_verifier --crate-name cubic_gnark_bin_verifier --soroban-sdk-version v26 --force
+soroban-verifier-gen --bundle data/ark_mimc/artifacts/bls12_381/groth16_artifacts.json --out .tmp/generated/ark_mimc_bls12381_verifier --crate-name ark_mimc_bls12381_verifier --soroban-sdk-version v26 --force
 
 # bn254
-soroban-verifier-gen --vk data/gnark_bn254/verification_key.json --out contracts/gnark_bn254_verifier --crate-name gnark_bn254_verifier --curve bn254 --soroban-sdk-version v26
-soroban-verifier-gen --bundle data/ark_mimc/artifacts/bn254/groth16_artifacts.json --out contracts/ark_mimc_bn254_verifier --crate-name ark_mimc_bn254_verifier --soroban-sdk-version v26
+soroban-verifier-gen --vk data/gnark_bn254/verification_key.json --out .tmp/generated/gnark_bn254_verifier --crate-name gnark_bn254_verifier --soroban-sdk-version v26 --force
+soroban-verifier-gen --bundle data/ark_mimc/artifacts/bn254/groth16_artifacts.json --out .tmp/generated/ark_mimc_bn254_verifier --crate-name ark_mimc_bn254_verifier --soroban-sdk-version v26 --force
 
-cargo test --workspace
+# Test one freshly generated verifier
+cargo test --manifest-path .tmp/generated/ark_mimc_bn254_verifier/Cargo.toml
+
+# Test the checked-in contract workspace
+cargo test --workspace --locked
 ```
 
 Build gnark cubic artifacts:
