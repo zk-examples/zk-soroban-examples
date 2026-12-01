@@ -35,7 +35,7 @@ Additional examples:
 ## Usage
 
 ```sh
-cargo install soroban-verifier-gen --version 0.5.1 --locked
+cargo install soroban-verifier-gen --locked
 
 # bls12-381
 soroban-verifier-gen --vk data/circom/verification_key.json --out contracts/circom_verifier --crate-name circom_verifier --soroban-sdk-version v26
