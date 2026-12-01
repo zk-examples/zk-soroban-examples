@@ -20,4 +20,4 @@ ark-crypto-primitives = { version = "0.6.0", default-features = false, features 
 
 tracing-subscriber = "0.3.23"
 tracing = { version = "0.1.44", features = ["attributes"] }
-ark-snarkjs = "0.2.0"
+ark-snarkjs = "0.3.0"
